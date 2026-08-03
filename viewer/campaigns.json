@@ -1,0 +1,9 @@
+{
+  "campaigns": [
+    {
+      "id": "stage-1",
+      "title": "Stage 1 headline screen",
+      "path": "data/stage-1"
+    }
+  ]
+}

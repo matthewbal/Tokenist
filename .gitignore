@@ -1,0 +1,13 @@
+.lavish/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Campaign exports are generated, not authored. A published campaign's summaries are
+# committed by name; its one-file-per-run directory stays out of git and ships as that
+# campaign's release artifact instead, because a rerun would carry a new gigabyte here.
+viewer/data/*
+!viewer/data/stage-1/
+viewer/data/stage-1/runs/
