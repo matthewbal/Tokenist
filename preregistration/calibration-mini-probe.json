@@ -1,0 +1,1283 @@
+{
+  "alpha": 0.05,
+  "disposition_rule": {
+    "calls_a_true_0.2_template_unwinnable": 0.6400000000000001,
+    "calls_a_true_0.8_template_ceiling": 0.6400000000000001,
+    "ceiling_rule": "untreated pass rate above 0.9 is called ceiling",
+    "floor_rule": "untreated pass rate of exactly 0 is called not winnable there",
+    "minimum_off_runs_for_a_per_template_call": 8,
+    "note": "at 2 untreated runs per template a per-template disposition is provisional: 64% of true-0.8 templates would be called ceiling and 64% of true-0.2 templates unwinnable, so the screen's subset is chosen by shape verdict plus the 1.4 feasibility flags, not by per-template rates",
+    "off_runs_per_template": 2,
+    "regime": "shape level"
+  },
+  "feasibility_budget": {
+    "budget_fraction": 0.6,
+    "bytes_per_token": 4,
+    "context_ceiling_tokens": 50000,
+    "context_share": 0.25,
+    "context_window_tokens": 200000,
+    "max_turns": 40,
+    "rendering": "all factors off, which is the expensive pole",
+    "solvable_path_ceiling_calls": 24,
+    "turn_share_warning": 0.75
+  },
+  "per_shape": [
+    {
+      "bundle_off_pass_rate": 0.6111111111111112,
+      "bundle_on_pass_rate": 0.7777777777777778,
+      "in_target_band": true,
+      "minimum_detectable_risk_difference": 0.32191442822420413,
+      "n_bundle_off": 36,
+      "n_bundle_on": 36,
+      "n_runs": 72,
+      "paired_observations": 36,
+      "shape": "batch-partial",
+      "verdict": "in band"
+    },
+    {
+      "bundle_off_pass_rate": 0.6111111111111112,
+      "bundle_on_pass_rate": 0.8055555555555556,
+      "in_target_band": true,
+      "minimum_detectable_risk_difference": 0.32191442822420413,
+      "n_bundle_off": 36,
+      "n_bundle_on": 36,
+      "n_runs": 72,
+      "paired_observations": 36,
+      "shape": "error-recovery",
+      "verdict": "in band"
+    },
+    {
+      "bundle_off_pass_rate": 0.9444444444444444,
+      "bundle_on_pass_rate": 0.9444444444444444,
+      "in_target_band": false,
+      "minimum_detectable_risk_difference": 0.15125841329746664,
+      "n_bundle_off": 36,
+      "n_bundle_on": 36,
+      "n_runs": 72,
+      "paired_observations": 36,
+      "shape": "mutation",
+      "verdict": "at ceiling: report as such, no interface effect is reachable here"
+    },
+    {
+      "bundle_off_pass_rate": 0.75,
+      "bundle_on_pass_rate": 0.8888888888888888,
+      "in_target_band": true,
+      "minimum_detectable_risk_difference": 0.285935593970862,
+      "n_bundle_off": 36,
+      "n_bundle_on": 36,
+      "n_runs": 72,
+      "paired_observations": 36,
+      "shape": "policy-inference",
+      "verdict": "in band"
+    },
+    {
+      "bundle_off_pass_rate": 0.8611111111111112,
+      "bundle_on_pass_rate": 0.8611111111111112,
+      "in_target_band": false,
+      "minimum_detectable_risk_difference": 0.22836573082243533,
+      "n_bundle_off": 36,
+      "n_bundle_on": 36,
+      "n_runs": 72,
+      "paired_observations": 36,
+      "shape": "retrieval",
+      "verdict": "at ceiling: report as such, no interface effect is reachable here"
+    }
+  ],
+  "per_template": [
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.add_context"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.all_lines"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.approval_flow"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.approval_threshold"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.awaiting_reply"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.batch_closed"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.category_orders"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.close_resolved"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.credit_fallback"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.credit_window"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.customer_products"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.delivered_orders"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.delivery_basis"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.discontinued"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.missing_order"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.mixed_approval"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.mixed_methods"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.mixed_windows"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.original_refund"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "customer_support",
+      "task": "support.partial_quantity"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.quantity_retry"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.reopen_note"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.set_high"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.set_pending"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "customer_support",
+      "task": "support.solve_status"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.statutory"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.tier_window"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "customer_support",
+      "task": "support.urgent_recent"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "customer_support",
+      "task": "support.warranty_basis"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "customer_support",
+      "task": "support.wrong_method"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.ack_all"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.ack_one"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.affected_services"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.already_acked"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.attach_dependency"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.business_hours"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.channel_audit"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.close_incident"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.commander_policy"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.commanders_all"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.correlation"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.duplicate_incident"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.escalation_order"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.firing_recent"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.incidents_all"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.maintenance_ack"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.missing_handle"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.not_oncall"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.notify_responder"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.open_incident"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.resolve_all"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "incident_alerting",
+      "task": "incident.resolve_one"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.route_all"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.routing_policy"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "incident_alerting",
+      "task": "incident.service_sweep"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "incident_alerting",
+      "task": "incident.suppression"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.teams_with_sev1"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.tier1_firing"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "incident_alerting",
+      "task": "incident.unincidented"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "incident_alerting",
+      "task": "incident.wrong_channel"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.allocate_batch"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.allocate_one"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [
+        "near_turn_ceiling"
+      ],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.batch_allocate"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.batch_preserve"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.capacity_policy"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.capacity_reject"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.cross_region_transfers"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.deallocate"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.discontinued_line"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.draft_transfer"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.manifest_discontinued"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.manifest_missing"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.mixed_outcomes"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "batch-partial",
+      "suite": "inventory_ops",
+      "task": "inventory.mixed_region_batch"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.purchase_order"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.region_backlog"
+    },
+    {
+      "bundle_off_pass_rate": 0.0,
+      "disposition": "triage (3.1)",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.region_coverage"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.region_policy"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.region_reject"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.replace_and_allocate"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.replacement_policy"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.replenish_policy"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.reserved_untouched"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.shortage"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.stock_gap"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "error-recovery",
+      "suite": "inventory_ops",
+      "task": "inventory.supplier_fix"
+    },
+    {
+      "bundle_off_pass_rate": 0.5,
+      "disposition": "keep",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "policy-inference",
+      "suite": "inventory_ops",
+      "task": "inventory.transfer_readiness"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "mutation",
+      "suite": "inventory_ops",
+      "task": "inventory.transfer_receive"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.unreserved_region"
+    },
+    {
+      "bundle_off_pass_rate": 1.0,
+      "disposition": "harden or accept as ceiling",
+      "feasibility_flags": [],
+      "n_bundle_off": 2,
+      "provisional": true,
+      "shape": "retrieval",
+      "suite": "inventory_ops",
+      "task": "inventory.unsourced"
+    }
+  ],
+  "power": 0.8,
+  "screen_subset": {
+    "excluded": [
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.add_context"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.awaiting_reply"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.category_orders"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.close_resolved"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.customer_products"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.delivered_orders"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.discontinued"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.original_refund"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.set_high"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.set_pending"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "customer_support.support.solve_status"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "customer_support.support.urgent_recent"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.ack_one"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.affected_services"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.attach_dependency"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.channel_audit"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.close_incident"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.firing_recent"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.notify_responder"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.open_incident"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "incident_alerting.incident.resolve_one"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.teams_with_sev1"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.tier1_firing"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "incident_alerting.incident.unincidented"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.allocate_batch"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.allocate_one"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.cross_region_transfers"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.deallocate"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.purchase_order"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.region_backlog"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.region_coverage"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.replace_and_allocate"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.stock_gap"
+      },
+      {
+        "reason": "shape out of band: mutation",
+        "template": "inventory_ops.inventory.transfer_receive"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.unreserved_region"
+      },
+      {
+        "reason": "shape out of band: retrieval",
+        "template": "inventory_ops.inventory.unsourced"
+      }
+    ],
+    "regime": "shape level",
+    "selected_by": "shape verdict plus the offline feasibility flags",
+    "templates": [
+      "customer_support.support.all_lines",
+      "customer_support.support.approval_flow",
+      "customer_support.support.approval_threshold",
+      "customer_support.support.batch_closed",
+      "customer_support.support.credit_fallback",
+      "customer_support.support.credit_window",
+      "customer_support.support.delivery_basis",
+      "customer_support.support.missing_order",
+      "customer_support.support.mixed_approval",
+      "customer_support.support.mixed_methods",
+      "customer_support.support.mixed_windows",
+      "customer_support.support.partial_quantity",
+      "customer_support.support.quantity_retry",
+      "customer_support.support.reopen_note",
+      "customer_support.support.statutory",
+      "customer_support.support.tier_window",
+      "customer_support.support.warranty_basis",
+      "customer_support.support.wrong_method",
+      "incident_alerting.incident.ack_all",
+      "incident_alerting.incident.already_acked",
+      "incident_alerting.incident.business_hours",
+      "incident_alerting.incident.commander_policy",
+      "incident_alerting.incident.commanders_all",
+      "incident_alerting.incident.correlation",
+      "incident_alerting.incident.duplicate_incident",
+      "incident_alerting.incident.escalation_order",
+      "incident_alerting.incident.incidents_all",
+      "incident_alerting.incident.maintenance_ack",
+      "incident_alerting.incident.missing_handle",
+      "incident_alerting.incident.not_oncall",
+      "incident_alerting.incident.resolve_all",
+      "incident_alerting.incident.route_all",
+      "incident_alerting.incident.routing_policy",
+      "incident_alerting.incident.service_sweep",
+      "incident_alerting.incident.suppression",
+      "incident_alerting.incident.wrong_channel",
+      "inventory_ops.inventory.batch_allocate",
+      "inventory_ops.inventory.batch_preserve",
+      "inventory_ops.inventory.capacity_policy",
+      "inventory_ops.inventory.capacity_reject",
+      "inventory_ops.inventory.discontinued_line",
+      "inventory_ops.inventory.draft_transfer",
+      "inventory_ops.inventory.manifest_discontinued",
+      "inventory_ops.inventory.manifest_missing",
+      "inventory_ops.inventory.mixed_outcomes",
+      "inventory_ops.inventory.mixed_region_batch",
+      "inventory_ops.inventory.region_policy",
+      "inventory_ops.inventory.region_reject",
+      "inventory_ops.inventory.replacement_policy",
+      "inventory_ops.inventory.replenish_policy",
+      "inventory_ops.inventory.reserved_untouched",
+      "inventory_ops.inventory.shortage",
+      "inventory_ops.inventory.supplier_fix",
+      "inventory_ops.inventory.transfer_readiness"
+    ]
+  },
+  "shapes_out_of_band": [
+    "mutation",
+    "retrieval"
+  ],
+  "target_band": [
+    0.35,
+    0.75
+  ],
+  "templates_to_triage": [
+    "customer_support.support.add_context",
+    "customer_support.support.approval_flow",
+    "customer_support.support.approval_threshold",
+    "customer_support.support.category_orders",
+    "customer_support.support.close_resolved",
+    "customer_support.support.credit_fallback",
+    "customer_support.support.credit_window",
+    "customer_support.support.customer_products",
+    "customer_support.support.delivered_orders",
+    "customer_support.support.delivery_basis",
+    "customer_support.support.discontinued",
+    "customer_support.support.missing_order",
+    "customer_support.support.mixed_approval",
+    "customer_support.support.mixed_methods",
+    "customer_support.support.mixed_windows",
+    "customer_support.support.original_refund",
+    "customer_support.support.partial_quantity",
+    "customer_support.support.quantity_retry",
+    "customer_support.support.reopen_note",
+    "customer_support.support.set_high",
+    "customer_support.support.set_pending",
+    "customer_support.support.solve_status",
+    "customer_support.support.statutory",
+    "customer_support.support.warranty_basis",
+    "customer_support.support.wrong_method",
+    "incident_alerting.incident.ack_all",
+    "incident_alerting.incident.ack_one",
+    "incident_alerting.incident.affected_services",
+    "incident_alerting.incident.already_acked",
+    "incident_alerting.incident.attach_dependency",
+    "incident_alerting.incident.business_hours",
+    "incident_alerting.incident.channel_audit",
+    "incident_alerting.incident.close_incident",
+    "incident_alerting.incident.commander_policy",
+    "incident_alerting.incident.commanders_all",
+    "incident_alerting.incident.duplicate_incident",
+    "incident_alerting.incident.maintenance_ack",
+    "incident_alerting.incident.not_oncall",
+    "incident_alerting.incident.notify_responder",
+    "incident_alerting.incident.open_incident",
+    "incident_alerting.incident.resolve_all",
+    "incident_alerting.incident.resolve_one",
+    "incident_alerting.incident.route_all",
+    "incident_alerting.incident.routing_policy",
+    "incident_alerting.incident.service_sweep",
+    "incident_alerting.incident.suppression",
+    "incident_alerting.incident.teams_with_sev1",
+    "incident_alerting.incident.tier1_firing",
+    "incident_alerting.incident.unincidented",
+    "incident_alerting.incident.wrong_channel",
+    "inventory_ops.inventory.allocate_batch",
+    "inventory_ops.inventory.allocate_one",
+    "inventory_ops.inventory.batch_allocate",
+    "inventory_ops.inventory.capacity_policy",
+    "inventory_ops.inventory.capacity_reject",
+    "inventory_ops.inventory.cross_region_transfers",
+    "inventory_ops.inventory.deallocate",
+    "inventory_ops.inventory.discontinued_line",
+    "inventory_ops.inventory.draft_transfer",
+    "inventory_ops.inventory.manifest_discontinued",
+    "inventory_ops.inventory.manifest_missing",
+    "inventory_ops.inventory.mixed_outcomes",
+    "inventory_ops.inventory.mixed_region_batch",
+    "inventory_ops.inventory.purchase_order",
+    "inventory_ops.inventory.region_backlog",
+    "inventory_ops.inventory.region_coverage",
+    "inventory_ops.inventory.region_policy",
+    "inventory_ops.inventory.region_reject",
+    "inventory_ops.inventory.replace_and_allocate",
+    "inventory_ops.inventory.replacement_policy",
+    "inventory_ops.inventory.reserved_untouched",
+    "inventory_ops.inventory.stock_gap",
+    "inventory_ops.inventory.supplier_fix",
+    "inventory_ops.inventory.transfer_receive",
+    "inventory_ops.inventory.unreserved_region",
+    "inventory_ops.inventory.unsourced"
+  ]
+}

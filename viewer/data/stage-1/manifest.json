@@ -1,0 +1,33 @@
+{
+  "campaign": "stage-1",
+  "stage": "screen",
+  "runs": 2160,
+  "model": "claude-haiku-4-5-20251001",
+  "completed": "2026-08-01",
+  "committed_here": [
+    "overview.json",
+    "cells.json",
+    "runs.json"
+  ],
+  "note": "The three files committed beside this manifest are the summaries the viewer's index pages load. The assets below are published as the release for this campaign; verify with sha256 before trusting a copy.",
+  "assets": [
+    {
+      "name": "stage-1-campaign.sqlite.gz",
+      "bytes": 143453093,
+      "sha256": "251098a2cd374a770c3a3e8a1985aedf6e56ab6fe5c99f1b66f19ec88fbabf33",
+      "contents": "the durable campaign database, gzipped: every run, tool-call event, checker evaluation, usage row, and transcript"
+    },
+    {
+      "name": "stage-1-runs.tar.gz",
+      "bytes": 144055773,
+      "sha256": "4d0c82fe0575b0b85eba30a6d219e1aaa2edd1f261ee9c37a2c059e5c8252b01",
+      "contents": "one JSON file per run, 2,160 of them, each holding that run's whole evidence trail; unpack into viewer/data/stage-1/ for the viewer's drill-down"
+    },
+    {
+      "name": "stage-1-report.tar.gz",
+      "bytes": 104127,
+      "sha256": "99d0ed243caf34dcc686a6fd8af7a908031902995abbb9bf9b9c663163414dbb",
+      "contents": "the analysis report: effect estimates, per-cell tables, factor exposure, endpoint coverage, and the rendered report.html"
+    }
+  ]
+}

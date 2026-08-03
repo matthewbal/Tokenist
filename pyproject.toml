@@ -1,0 +1,32 @@
+[project]
+name = "tokenist"
+version = "0.1.0"
+description = "A benchmark measuring which agent-facing interface guidelines make agents cheaper and more correct"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "faker>=37.4,<38",
+  "mcp>=1.12,<2",
+  "pydantic>=2.11,<3",
+  "scipy>=1.11,<2",
+  "statsmodels>=0.14,<1",
+  "toon-format==0.9.0b1",
+  "typer>=0.16,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages", "spec"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = ["slow: spawns subprocesses and takes tens of seconds"]
